@@ -63,7 +63,7 @@ footer{text-align:center;padding:25px;background:#080808;color:#c9a34b;font-size
 <div class="product">
 <img src="https://images.unsplash.com/photo-1584990347449-ae4a9f9b9a5d?w=500" alt="Cookware">
 <h3>Kitchen Cookware</h3><p>Quality cooking essentials</p>
-<button onclick="order('Kitchen Cookware')">Order Now</button>
+<button onclick="addToCart('Kitchen Cookware',250)">Add to Cart</button>
 </div>
 <div class="product">
 <img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=500" alt="Kitchen">
@@ -96,5 +96,58 @@ function order(product){
 alert("You selected "+product+". WhatsApp ordering will be connected soon.");
 }
 </script>
+  
+<!-- MASHALLAH SHOPPING CART -->
+<section id="cart" style="background:#171717;padding:30px 18px;text-align:center">
+<h2 style="color:#e4c36c">YOUR SHOPPING CART</h2>
+<div id="cartItems">Your cart is empty.</div>
+<h3 id="cartTotal" style="margin:15px;color:#e4c36c">Total: GH₵0</h3>
+<button onclick="checkout()" style="background:#c9a34b;padding:14px 25px;border:0;font-weight:bold">
+ORDER ON WHATSAPP
+</button>
+</section>
+
+<script>
+let mashallahCart = [];
+
+function addToCart(name, price) {
+ mashallahCart.push({name,price});
+ showCart();
+}
+
+function showCart() {
+ const box = document.getElementById("cartItems");
+ const total = mashallahCart.reduce((sum,item)=>sum+item.price,0);
+ box.innerHTML = mashallahCart.length
+ ? mashallahCart.map((item,i)=>`
+ <p style="padding:10px;color:white">
+ ${item.name} - GH₵${item.price}
+ <button onclick="removeItem(${i})">Remove</button>
+ </p>`).join("")
+ : "Your cart is empty.";
+ document.getElementById("cartTotal").innerText="Total: GH₵"+total;
+}
+
+function removeItem(i) {
+ mashallahCart.splice(i,1);
+ showCart();
+}
+
+function checkout() {
+ if(!mashallahCart.length) {
+  alert("Please add a product first.");
+  return;
+ }
+ const phone="233XXXXXXXXX";
+ const total=mashallahCart.reduce((sum,item)=>sum+item.price,0);
+ const message="Hello MASHALLAH KITCHEN UTENSIL, I want to order:\n"+
+ mashallahCart.map(item=>item.name+" - GH₵"+item.price).join("\n")+
+ "\nTotal: GH₵"+total;
+ window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
+}
+</script>
+</body>
+</html>
+
 </body>
 </html>
