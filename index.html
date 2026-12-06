@@ -169,9 +169,18 @@ function checkout() {
 
  const phone="2348023640142";
  const total=mashallahCart.reduce((sum,item)=>sum+item.price,0);
- const message="Hello MASHALLAH KITCHEN UTENSIL, I want to order:\n"+
- mashallahCart.map(item=>item.name+" - GH₵"+item.price).join("\n")+
- "\nTotal: GH₵"+total;
+ 
+const message=
+"NEW ORDER - MASHALLAH KITCHEN UTENSIL\n\n"+
+"CUSTOMER DETAILS\n"+
+"Full Name: "+name+"\n"+
+"Phone: "+customerPhone+"\n"+
+"Delivery Address: "+address+"\n"+
+"Instructions: "+(notes || "None")+"\n\n"+
+"ORDER DETAILS\n"+
+mashallahCart.map(item=>item.name+" - GH₵"+item.price).join("\n")+
+"\n\nTOTAL: GH₵"+total;
+
  window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
 }
 </script>
