@@ -1,0 +1,100 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MASHALLAH KITCHEN UTENSIL</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial,sans-serif;background:#101010;color:#fff}
+header{background:#080808;padding:20px;text-align:center;border-bottom:2px solid #c9a34b}
+.logo{color:#d6b45c;font-size:27px;font-weight:bold;letter-spacing:2px}
+header p{color:#ddd;font-size:12px;margin-top:7px}
+nav{display:flex;justify-content:center;gap:20px;padding:15px;flex-wrap:wrap}
+nav a{color:#e5c46c;text-decoration:none;font-size:14px}
+.hero{text-align:center;padding:65px 20px;background:linear-gradient(120deg,#171717,#332817)}
+.hero h1{font-size:34px;color:#e6c46d;margin-bottom:15px}
+.hero p{line-height:1.7;color:#eee}
+.btn{display:inline-block;background:#c9a34b;color:#080808;padding:13px 23px;margin-top:22px;text-decoration:none;font-weight:bold;border-radius:4px}
+section{padding:35px 18px}
+h2{text-align:center;color:#e4c36c;margin-bottom:25px}
+.categories,.products{display:grid;grid-template-columns:repeat(2,1fr);gap:15px;max-width:850px;margin:auto}
+.category,.product{background:#202020;border:1px solid #80652d;padding:15px;text-align:center;border-radius:7px}
+.category{padding:25px 10px;color:#e6c46d;font-weight:bold}
+.product img{width:100%;height:145px;object-fit:cover;border-radius:5px}
+.product h3{font-size:15px;margin:12px 0;color:#f2d27a}
+.product p{font-size:13px;color:#ccc}
+.product button{margin-top:12px;background:#c9a34b;border:0;padding:10px;width:100%;font-weight:bold}
+.about{text-align:center;line-height:1.8;color:#ddd;max-width:700px;margin:auto}
+footer{text-align:center;padding:25px;background:#080808;color:#c9a34b;font-size:13px}
+@media(min-width:650px){.products{grid-template-columns:repeat(4,1fr)}.categories{grid-template-columns:repeat(4,1fr)}.hero h1{font-size:48px}}
+</style>
+</head>
+<body>
+<header>
+<div class="logo">MASHALLAH</div>
+<h3>KITCHEN UTENSIL</h3>
+<p>LUXURY FOR EVERY KITCHEN</p>
+</header>
+<nav>
+<a href="#home">Home</a>
+<a href="#categories">Categories</a>
+<a href="#products">Products</a>
+<a href="#about">About</a>
+</nav>
+<div class="hero" id="home">
+<h1>WELCOME TO MASHALLAH</h1>
+<p>Discover beautiful kitchen sets, cooking pots,<br>utensils and accessories for your home.</p>
+<a class="btn" href="#products">EXPLORE PRODUCTS</a>
+</div>
+<section id="categories">
+<h2>OUR CATEGORIES</h2>
+<div class="categories">
+<div class="category">🍲<br>Cooking Pots</div>
+<div class="category">🍳<br>Kitchen Sets</div>
+<div class="category">🥄<br>Utensils</div>
+<div class="category">🏠<br>Accessories</div>
+</div>
+</section>
+<section id="products">
+<h2>FEATURED PRODUCTS</h2>
+<div class="products">
+<div class="product">
+<img src="https://images.unsplash.com/photo-1584990347449-ae4a9f9b9a5d?w=500" alt="Cookware">
+<h3>Kitchen Cookware</h3><p>Quality cooking essentials</p>
+<button onclick="order('Kitchen Cookware')">Order Now</button>
+</div>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1556911220-bff31c812dba?w=500" alt="Kitchen">
+<h3>Kitchen Accessories</h3><p>Beautiful kitchen essentials</p>
+<button onclick="order('Kitchen Accessories')">Order Now</button>
+</div>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1556912167-f556f1f39fdf?w=500" alt="Kitchen utensils">
+<h3>Kitchen Utensils</h3><p>Everyday kitchen tools</p>
+<button onclick="order('Kitchen Utensils')">Order Now</button>
+</div>
+<div class="product">
+<img src="https://images.unsplash.com/photo-1590794056226-79ef3a8147e1?w=500" alt="Pots">
+<h3>Cooking Pots</h3><p>Stylish cooking collection</p>
+<button onclick="order('Cooking Pots')">Order Now</button>
+</div>
+</div>
+</section>
+<section id="about">
+<h2>ABOUT US</h2>
+<p class="about">MASHALLAH KITCHEN UTENSIL brings you quality kitchen products designed to make cooking easier, more beautiful and enjoyable. Discover your kitchen essentials with us.</p>
+</section>
+<footer>
+<p>MASHALLAH KITCHEN UTENSIL</p>
+<p>Luxury for Every Kitchen.</p>
+<p>© 2026 All Rights Reserved</p>
+</footer>
+<script>
+function order(product){
+alert("You selected "+product+". WhatsApp ordering will be connected soon.");
+}
+</script>
+</body>
+</html>
