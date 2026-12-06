@@ -100,6 +100,23 @@ alert("You selected "+product+". WhatsApp ordering will be connected soon.");
 <!-- MASHALLAH SHOPPING CART -->
 <section id="cart" style="background:#171717;padding:30px 18px;text-align:center">
 <h2 style="color:#e4c36c">YOUR SHOPPING CART</h2>
+  
+<div style="max-width:500px;margin:20px auto;text-align:left">
+<h3 style="color:#e4c36c;margin-bottom:15px">DELIVERY INFORMATION</h3>
+
+<label>Full Name</label>
+<input id="customerName" type="text" placeholder="Enter your full name" required style="width:100%;padding:13px;margin:8px 0 15px">
+
+<label>Phone Number</label>
+<input id="customerPhone" type="tel" placeholder="Enter your phone number" required style="width:100%;padding:13px;margin:8px 0 15px">
+
+<label>Delivery Address</label>
+<textarea id="customerAddress" placeholder="Enter your delivery location" required style="width:100%;padding:13px;margin:8px 0 15px"></textarea>
+
+<label>Additional Instructions</label>
+<textarea id="customerNotes" placeholder="Optional instructions" style="width:100%;padding:13px;margin:8px 0 15px"></textarea>
+</div>
+
 <div id="cartItems">Your cart is empty.</div>
 <h3 id="cartTotal" style="margin:15px;color:#e4c36c">Total: GH₵0</h3>
 <button onclick="checkout()" style="background:#c9a34b;padding:14px 25px;border:0;font-weight:bold">
@@ -133,11 +150,39 @@ function removeItem(i) {
  showCart();
 }
 
+
 function checkout() {
  if(!mashallahCart.length) {
   alert("Please add a product first.");
   return;
  }
+
+ const name=document.getElementById("customerName").value.trim();
+ const customerPhone=document.getElementById("customerPhone").value.trim();
+ const address=document.getElementById("customerAddress").value.trim();
+ const notes=document.getElementById("customerNotes").value.trim();
+
+ if(!name || !customerPhone || !address) {
+  alert("Please complete your name, phone number and delivery address.");
+  return;
+ }
+
+ const phone="2348023640142";
+ const total=mashallahCart.reduce((sum,item)=>sum+item.price,0);
+
+ const message=
+ "NEW ORDER - MASHALLAH KITCHEN UTENSIL\n\n"+
+ "Customer: "+name+"\n"+
+ "Phone: "+customerPhone+"\n"+
+ "Delivery Address: "+address+"\n"+
+ "Instructions: "+(notes || "None")+"\n\n"+
+ "PRODUCTS:\n"+
+ mashallahCart.map(item=>item.name+" - GH₵"+item.price).join("\n")+
+ "\n\nTotal: GH₵"+total;
+
+ window.open("https://wa.me/"+phone+"?text="+encodeURIComponent(message),"_blank");
+}
+
  const phone="2348023640142";
  const total=mashallahCart.reduce((sum,item)=>sum+item.price,0);
  const message="Hello MASHALLAH KITCHEN UTENSIL, I want to order:\n"+
