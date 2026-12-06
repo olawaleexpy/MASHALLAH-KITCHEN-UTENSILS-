@@ -1,1 +1,172 @@
 
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MASHALLAH KITCHEN - Admin</title>
+<style>
+body{font-family:Arial,sans-serif;background:#111;color:#fff;margin:0;padding:20px}
+h1,h2{color:#d6a52c}
+.box{background:#222;padding:18px;border-radius:12px;margin:15px 0}
+input,button,select{width:100%;padding:13px;margin:7px 0;box-sizing:border-box;border-radius:7px;border:0}
+button{background:#d6a52c;color:#111;font-weight:bold}
+.order{background:#333;padding:14px;margin:12px 0;border-radius:8px;overflow-wrap:anywhere}
+.small{color:#ccc;font-size:13px}
+</style>
+</head>
+<body>
+
+<h1>MASHALLAH KITCHEN</h1>
+<h2>Admin Dashboard</h2>
+
+<div class="box" id="loginBox">
+<h3>Administrator Login</h3>
+<input id="email" type="email" placeholder="Admin email">
+<input id="password" type="password" placeholder="Password">
+<button id="loginBtn">Login</button>
+<p id="message"></p>
+</div>
+
+<div id="dashboard" hidden>
+<div class="box">
+<h3>Welcome, Administrator</h3>
+<button id="refreshBtn">Refresh Orders</button>
+<button id="logoutBtn">Sign Out</button>
+</div>
+<h2>Customer Orders</h2>
+<div id="orders">Loading orders...</div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+const SUPABASE_URL = "https://ychknuyluzjmsnlldbsk.supabase.co";
+const SUPABASE_KEY = "PASTE_YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY_HERE";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+const loginBox = document.getElementById("loginBox");
+const dashboard = document.getElementById("dashboard");
+const message = document.getElementById("message");
+const ordersBox = document.getElementById("orders");
+
+async function checkAdmin(){
+  const {data:{session}} = await db.auth.getSession();
+
+  if(!session){
+    loginBox.hidden = false;
+    dashboard.hidden = true;
+    return;
+  }
+
+  if(session.user.app_metadata?.role !== "admin"){
+    message.textContent = "Access denied. This account is not an administrator.";
+    await db.auth.signOut();
+    return;
+  }
+
+  loginBox.hidden = true;
+  dashboard.hidden = false;
+  loadOrders();
+}
+
+document.getElementById("loginBtn").onclick = async () => {
+  message.textContent = "Signing in...";
+
+  const {error} = await db.auth.signInWithPassword({
+    email: document.getElementById("email").value,
+    password: document.getElementById("password").value
+  });
+
+  if(error){
+    message.textContent = error.message;
+    return;
+  }
+
+  await checkAdmin();
+};
+
+async function loadOrders(){
+  ordersBox.textContent = "Loading orders...";
+
+  const {data,error} = await db
+    .from("orders")
+    .select("*")
+    .order("created_at",{ascending:false});
+
+  if(error){
+    ordersBox.textContent = "Could not load orders: " + error.message;
+    return;
+  }
+
+  ordersBox.replaceChildren();
+
+  if(!data.length){
+    ordersBox.textContent = "No customer orders yet.";
+    return;
+  }
+
+  data.forEach(order => {
+    const card = document.createElement("div");
+    card.className = "order";
+
+    const heading = document.createElement("h3");
+    heading.textContent = order.customer_name || "Customer";
+    card.appendChild(heading);
+
+    const details = document.createElement("p");
+    details.textContent =
+      "Phone: " + (order.customer_phone || "") +
+      "\nAddress: " + (order.delivery_address || "") +
+      "\nInstructions: " + (order.instructions || "") +
+      "\nTotal: " + (order.total ?? "");
+    details.style.whiteSpace = "pre-line";
+    card.appendChild(details);
+
+    const items = document.createElement("pre");
+    items.textContent = "Items: " + JSON.stringify(order.items);
+    card.appendChild(items);
+
+    const status = document.createElement("select");
+    ["pending","processing","completed","cancelled"].forEach(value => {
+      const option = document.createElement("option");
+      option.value = value;
+      option.textContent = value;
+      option.selected = order.status === value;
+      status.appendChild(option);
+    });
+    card.appendChild(status);
+
+    const save = document.createElement("button");
+    save.textContent = "Update Order Status";
+    save.onclick = async () => {
+      const {error} = await db.from("orders")
+        .update({status:status.value})
+        .eq("id",order.id);
+
+      alert(error ? error.message : "Order status updated.");
+      if(!error) loadOrders();
+    };
+    card.appendChild(save);
+
+    const date = document.createElement("p");
+    date.className = "small";
+    date.textContent = "Received: " + new Date(order.created_at).toLocaleString();
+    card.appendChild(date);
+
+    ordersBox.appendChild(card);
+  });
+}
+
+document.getElementById("refreshBtn").onclick = loadOrders;
+
+document.getElementById("logoutBtn").onclick = async () => {
+  await db.auth.signOut();
+  location.reload();
+};
+
+checkAdmin();
+</script>
+</body>
+</html>
+
